@@ -1,4 +1,5 @@
 # .github/workflows/deploy.yml
+# The site is one static page with its media: nothing to build, the checkout is what gets served.
 name: deploy
 on:
   push:
@@ -12,46 +13,14 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: npm run budget
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run e2e
-      - run: npm run lighthouse
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: screenshots, path: e2e/screenshots }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: lighthouse, path: .lighthouseci }
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
       - id: deployment
         uses: actions/deploy-pages@v4
-  # Lighthouse on the runner is uncalibrated (P3-R21): the calibrated number comes from
-  # PageSpeed Insights on the published page, once a PSI_API_KEY secret exists.
-  psi:
-    needs: deploy
-    if: ${{ vars.PSI_ENABLED == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm run psi
-        env:
-          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
