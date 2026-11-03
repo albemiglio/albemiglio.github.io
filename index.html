@@ -217,7 +217,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <section class="block" id="tracks">
     <div class="wrap">
-      <div class="head"><h2>Tracks</h2><p>Ranked by what they prove: what I lead now, the models I measured and improved, what I built and sold, and the library it all stands on. Yellow for the JVM side, cyan for AI.</p></div>
+      <div class="head"><h2>Tracks</h2></div>
       <div class="rows"></div>
     </div>
   </section>
@@ -231,7 +231,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <section class="block" id="history">
     <div class="wrap">
-      <div class="head"><h2>History</h2><p>Every run since 2021, on one axis.</p></div>
+      <div class="head"><h2>History</h2></div>
       <div class="chart"><div class="years"></div></div>
     </div>
   </section>
@@ -250,7 +250,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <section class="block contact" id="contact">
     <div class="wrap">
-      <div class="head"><h2>Open a channel</h2><p>Email reaches me fastest. I read everything.</p></div>
+      <div class="head"><h2>Contact</h2><p>Email is the fastest way to reach me.</p></div>
       <div class="big"><a class="mail" href="mailto:dev@albemiglio.it">dev@albemiglio.it</a><button class="copy-btn" type="button" id="copy-mail" data-copy="dev@albemiglio.it" data-label="Copy address">Copy address</button></div>
       <div class="links">
         <a class="btn" href="https://linkedin.com/in/albertomigliorato" target="_blank" rel="noopener">LinkedIn</a>
@@ -296,7 +296,7 @@ const TRACKS = [
     facts: [["In production", 'Up to 160 servers at once, <a href="https://bstats.org/plugin/bukkit/PowerLib/11161" target="_blank" rel="noopener">on bStats</a>'], ["Platforms", "Bukkit, Spigot, Paper, BungeeCord, Velocity"], ["Build", "14 Maven modules, Java 17, measured on SonarCloud"]],
     href: "https://github.com/albemiglio/PowerLib", go: "Source on GitHub",
     art: { src: "media/powerlib.webp", w: 560, h: 560, tile: true, alt: "PowerLib logo: a light bulb in a cloud, By devs, for devs." } },
-  { id: "verdica", kind: "ai", tag: "AI · AI brain · open source", text: "An AI brain for engineering teams: it keeps every decision the team makes as a file in the repo, and enforces it on every pull request with a scope match and an LLM judge.",
+  { id: "verdica", kind: "ai", tag: "AI · open source", text: "Keeps every decision a team makes as a file in the repo and checks each pull request against them.",
     facts: [["Licence", "Open source, Apache-2.0"], ["Install", "pip install verdica"], ["Runs as", "GitHub Action on the Marketplace"]],
     href: "https://verdica.cloud", go: "verdica.cloud" },
   { id: "keyward", kind: "ai", tag: "AI · Claude Code plugin · open source", text: "A Claude Code plugin that catches an API key pasted into a prompt, vaults it, and sends the prompt on without it.",
