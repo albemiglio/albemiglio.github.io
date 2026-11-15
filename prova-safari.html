@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Prova Safari: zone dello schermo</title>
+<script>
+  // ?cover=0 toglie viewport-fit=cover; ?tema=0 toglie theme-color. Così due link bastano per le varianti.
+  var q = new URLSearchParams(location.search);
+  var cover = q.get('cover') !== '0';
+  document.write('<meta name="viewport" content="width=device-width, initial-scale=1' + (cover ? ', viewport-fit=cover' : '') + '">');
+  if (q.get('tema') !== '0') document.write('<meta name="theme-color" content="#F2F2F7">');
+</script>
+<style>
+  /* Colori: pagina a righe numerate (si vede se il contenuto passa sotto la barra), html arancione
+     (si vede se Safari mostra lo sfondo della radice fuori dalla pagina). */
+  html { background: #FF9F0A; }
+  body { margin: 0; font: 13px/1.35 -apple-system, system-ui, sans-serif; color: #111;
+    background: repeating-linear-gradient(#F2F2F7 0 50px, #E2E2EA 50px 100px); min-height: 300vh; }
+  .righello { position: absolute; right: 0; width: 44px; text-align: right; padding-right: 4px; font: 11px/1 ui-monospace, monospace; color: #555; }
+  .righello div { height: 50px; border-top: 1px solid #999; box-sizing: border-box; }
+  /* Altezze di riferimento: barre verticali in alto a sinistra, ciascuna lunga quanto l'unità. */
+  .alt { position: absolute; top: 0; width: 14px; }
+  .alt span { position: absolute; bottom: 0; left: 16px; white-space: nowrap; font-weight: 700; font-size: 11px; background: #fffc; padding: 0 2px; }
+  #vh { left: 0; height: 100vh; background: #8E8E93; }
+  #svh { left: 0; height: 100svh; background: #0A84FF; left: 0; }
+  #dvh { left: 0; height: 100dvh; background: #30D158; }
+  #lvh { left: 0; height: 100lvh; background: #BF5AF2; }
+  .alt { left: 0; }
+  #vh { left: 0 } #svh { left: 0 } /* sovrapposte: la più lunga sotto */
+  #lvh { z-index: 1 } #vh { z-index: 2 } #dvh { z-index: 3 } #svh { z-index: 4 }
+  /* Zone sicure (fisse). */
+  .zona { position: fixed; left: 0; right: 0; z-index: 20; background: #FF375F99; }
+  #sicura-su { top: 0; height: env(safe-area-inset-top); }
+  #sicura-giu { bottom: 0; height: env(safe-area-inset-bottom); }
+  /* Un elemento fixed in basso, come il bottone della web. */
+  #fisso { position: fixed; left: 96px; right: 56px; bottom: 0; z-index: 19; height: 40px; background: #FFD60A; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  #fisso-sicuro { position: fixed; left: 96px; right: 56px; bottom: env(safe-area-inset-bottom); z-index: 18; height: 40px; background: #64D2FF; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  #numeri { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%); z-index: 30;
+    width: min(280px, calc(100vw - 120px)); background: #fffffff2; border: 1px solid #0003; border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 20px #0002; }
+  #numeri h1 { margin: 0 0 6px; font-size: 15px; }
+  #numeri table { border-collapse: collapse; width: 100%; font: 12px/1.4 ui-monospace, monospace; }
+  #numeri td:last-child { text-align: right; font-weight: 700; }
+  #numeri p { margin: 6px 0 0; font-size: 12px; color: #444; }
+  #numeri input { width: 100%; box-sizing: border-box; font-size: 16px; margin-top: 6px; padding: 6px; }
+  #sonda { position: fixed; visibility: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .fine { position: absolute; left: 0; right: 0; height: 4px; background: #000; }
+</style>
+</head>
+<body>
+<div class="alt" id="lvh"><span>100lvh</span></div>
+<div class="alt" id="vh"><span>100vh</span></div>
+<div class="alt" id="dvh"><span>100dvh</span></div>
+<div class="alt" id="svh"><span>100svh</span></div>
+<div class="righello" id="righello"></div>
+<div class="zona" id="sicura-su"></div>
+<div class="zona" id="sicura-giu"></div>
+<div id="fisso-sicuro">fixed, bottom: safe-area</div>
+<div id="fisso">fixed, bottom: 0</div>
+<div id="sonda"></div>
+<div id="numeri">
+  <h1>Prova Safari</h1>
+  <table id="t"></table>
+  <p>Legenda: righe grigie = pagina (ogni riga 50 px, righello a destra); arancione = sfondo fuori dalla pagina; rosa = zone sicure; giallo = fixed in fondo; azzurro = fixed sopra la zona sicura; barre a sinistra = 100vh, svh, dvh, lvh.</p>
+  <p>Screenshot: 1) appena aperta; 2) dopo aver scorso un po' (barra piccola); 3) col dito sul campo (tastiera); 4) dalla Home (Condividi, Aggiungi alla schermata Home).</p>
+  <input placeholder="tocca qui per la tastiera" aria-label="campo di prova">
+</div>
+<script>
+  var r = document.getElementById('righello');
+  for (var y = 0; y < 3 * screen.height; y += 50) { var d = document.createElement('div'); d.textContent = y; r.appendChild(d); }
+  function px(v) { return Math.round(parseFloat(v) * 10) / 10; }
+  function aggiorna() {
+    var s = getComputedStyle(document.getElementById('sonda'));
+    var vv = window.visualViewport || {};
+    var righe = [
+      ['variante', (cover ? 'cover' : 'senza cover') + (q.get('tema') === '0' ? ', senza tema' : '')],
+      ['standalone', (navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'sì' : 'no'],
+      ['larghezza (innerWidth)', innerWidth],
+      ['innerHeight', innerHeight],
+      ['clientHeight', document.documentElement.clientHeight],
+      ['visualViewport.height', px(vv.height)],
+      ['visualViewport.offsetTop', px(vv.offsetTop)],
+      ['screen', screen.width + '×' + screen.height + ' @' + devicePixelRatio],
+      ['safe top', px(s.paddingTop)], ['safe bottom', px(s.paddingBottom)],
+      ['safe left/right', px(s.paddingLeft) + ' / ' + px(s.paddingRight)],
+      ['100svh / dvh / lvh', ['svh', 'dvh', 'lvh'].map(function (u) { return px(document.getElementById(u).getBoundingClientRect().height); }).join(' / ')],
+      ['scrollY', Math.round(scrollY)],
+    ];
+    document.getElementById('t').innerHTML = righe.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('');
+  }
+  aggiorna();
+  addEventListener('resize', aggiorna); addEventListener('scroll', aggiorna, { passive: true });
+  if (window.visualViewport) { visualViewport.addEventListener('resize', aggiorna); visualViewport.addEventListener('scroll', aggiorna); }
+</script>
+</body>
+</html>
