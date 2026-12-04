@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://albemiglio.it/sitemap.xml
