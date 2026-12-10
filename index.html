@@ -346,5 +346,14 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
   setTimeout(() => (b.textContent = b.dataset.label), 1800);
 }));
 </script>
+<script>
+// Visit counter: one 1x1 image request, no cookies, nothing stored on the visitor.
+(() => {
+  let r = "";
+  try { r = document.referrer ? new URL(document.referrer).hostname : ""; } catch {}
+  new Image().src = "https://stats.albemiglio.it/p.gif?s=albemiglio.it&p=" + location.pathname + "&r=" + r;
+})();
+</script>
+<noscript><img src="https://stats.albemiglio.it/p.gif?s=albemiglio.it&p=/" width="1" height="1" alt="" style="position:absolute"></noscript>
 </body>
 </html>
