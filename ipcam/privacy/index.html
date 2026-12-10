@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ipcam · Privacy</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #fff; --fg: #1a1a1a; --muted: #555; --line: #ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111; --fg: #eee; --muted: #aaa; --line: #333; } }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+  p, li { margin: .5rem 0; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
+  code { font-size: .9em; word-break: break-all; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+
+<section lang="it">
+<h1>ipcam: informativa sulla privacy</h1>
+<p class="muted">Ultimo aggiornamento: 10 dicembre 2026 · <a href="#en">English below</a></p>
+
+<p>ipcam è un sistema privato di videosorveglianza domestica: un piccolo server riceve le immagini delle telecamere di casa, le mostra in diretta e salva le registrazioni. È usato solo dal proprietario dell'impianto e dalle persone a cui lui dà accesso. Non è un servizio aperto al pubblico.</p>
+
+<h2>Quale permesso Google usa e perché</h2>
+<p>ipcam chiede un solo permesso: <code>https://www.googleapis.com/auth/drive.file</code>. Serve a copiare le registrazioni delle telecamere in Google Drive, così restano al sicuro anche se il server si guasta.</p>
+<p>Con questo permesso ipcam può vedere e modificare <strong>solo i file e le cartelle che ha creato lui stesso</strong> (le cartelle delle registrazioni). Non può leggere né toccare gli altri file presenti nel Drive. Non accede a Gmail, ai contatti, al calendario o ad altri dati dell'account Google.</p>
+
+<h2>Che cosa fa con Google Drive</h2>
+<ul>
+  <li>crea una cartella per ogni telecamera e ci carica gli spezzoni video;</li>
+  <li>elenca i file che ha caricato, per non duplicarli;</li>
+  <li>cancella le registrazioni più vecchie dopo un periodo stabilito (di norma 7 giorni), oppure prima se lo spazio nel Drive finisce;</li>
+  <li>legge quanto spazio è libero nel Drive.</li>
+</ul>
+
+<h2>Dove restano i dati</h2>
+<p>Le registrazioni stanno sul server dell'impianto, gestito dal proprietario, finché non vengono caricate, e poi nel Google Drive dell'account che ha dato il permesso. Il codice di accesso a Drive rilasciato da Google viene conservato solo su quel server.</p>
+<p>I dati non vengono venduti, non vengono condivisi con terzi e non vengono usati per pubblicità o profilazione. L'uso dei dati ricevuti dalle API di Google rispetta le <a href="https://developers.google.com/terms/api-services-user-data-policy">norme di Google sui dati utente dei servizi API</a>, compresi i requisiti di uso limitato (Limited Use).</p>
+
+<h2>Come revocare il permesso o chiedere la cancellazione</h2>
+<p>Il permesso si può togliere in qualsiasi momento da <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Da quel momento ipcam non carica più nulla. Le registrazioni già caricate restano nel Drive dell'utente, che può cancellarle quando vuole.</p>
+<p>Per domande o per chiedere la cancellazione dei dati conservati sul server scrivi a <a href="mailto:albertomigliorato@gmail.com">albertomigliorato@gmail.com</a>.</p>
+</section>
+
+<hr>
+
+<section lang="en" id="en">
+<h1>ipcam: privacy policy</h1>
+<p class="muted">Last updated: 10 December 2026</p>
+
+<p>ipcam is a private home video surveillance system: a small server receives images from the home cameras, shows them live and saves the recordings. It is used only by the owner of the system and by the people the owner gives access to. It is not a public service.</p>
+
+<h2>Which Google permission it uses and why</h2>
+<p>ipcam requests a single permission: <code>https://www.googleapis.com/auth/drive.file</code>. It is used to copy camera recordings to Google Drive, so they are kept safe even if the server fails.</p>
+<p>With this permission ipcam can see and change <strong>only the files and folders it created itself</strong> (the recording folders). It cannot read or touch any other file in the Drive. It does not access Gmail, contacts, calendar or any other Google account data.</p>
+
+<h2>What it does with Google Drive</h2>
+<ul>
+  <li>creates one folder per camera and uploads the video clips into it;</li>
+  <li>lists the files it uploaded, so it does not upload them twice;</li>
+  <li>deletes older recordings after a set period (7 days by default), or earlier if the Drive runs out of space;</li>
+  <li>reads how much free space the Drive has.</li>
+</ul>
+
+<h2>Where the data is kept</h2>
+<p>Recordings stay on the system's server, run by the owner, until they are uploaded, and then in the Google Drive of the account that granted the permission. The Drive access token issued by Google is stored only on that server.</p>
+<p>Data is not sold, not shared with third parties and not used for advertising or profiling. ipcam's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>How to revoke access or request deletion</h2>
+<p>The permission can be removed at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. From then on ipcam uploads nothing. Recordings already uploaded stay in the user's Drive, where the user can delete them at any time.</p>
+<p>For questions, or to request deletion of data kept on the server, write to <a href="mailto:albertomigliorato@gmail.com">albertomigliorato@gmail.com</a>.</p>
+</section>
+
+</main>
+</body>
+</html>
