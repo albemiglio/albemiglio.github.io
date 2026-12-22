@@ -95,6 +95,7 @@ a:hover { text-decoration-thickness: 2px; }
 .capitolo > div { display: grid; gap: 14px; max-width: 66ch; font-size: 18px; line-height: 1.55; }
 .capitolo dl { display: grid; gap: 16px; }
 .capitolo dt { font-weight: 600; }
+.capitolo dd + dd { margin-top: 8px; }
 .capitolo code { font: inherit; color: var(--grigio); overflow-wrap: anywhere; }
 @media (min-width: 900px) {
   .capitolo { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; margin-top: 72px; }
