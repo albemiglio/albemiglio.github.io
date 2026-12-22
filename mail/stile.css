@@ -1,0 +1,98 @@
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-600-latin.woff2") format("woff2"); }
+
+/* Colori presi dall’app: blu dei pulsanti, rosso del trattino «da leggere», inchiostro e grigio dei testi. */
+:root {
+  --blu: #2443d6;
+  --rosso: #dd3328;
+  --inchiostro: #151a2d;
+  --grigio: #596075;
+  --fondo: #eef1f8;
+  --lato: max(clamp(20px, 6vw, 96px), 50% - 620px);
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--inchiostro); font: 400 19px/1.5 "Barlow", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+h1, h2 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blu); outline-offset: 4px; border-radius: 4px; }
+
+/* Il trattino con cui l’app segna le mail da leggere. */
+.segno::before { content: ""; display: inline-block; width: 0.62em; height: 0.19em; margin-right: 0.3em; border-radius: 1em; background: var(--rosso); vertical-align: 0.27em; transform: rotate(-22deg); }
+
+.testata { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.testata a { text-decoration: none; padding-block: 10px; }
+.testata a:hover { text-decoration: underline; }
+.marchio { font-weight: 600; font-size: 28px; letter-spacing: -0.02em; }
+
+/* ---------- pagina dell’app ---------- */
+.apertura { background: var(--blu); color: #fff; padding: 18px var(--lato) 0; }
+.apertura :focus-visible { outline-color: #fff; }
+.apertura .griglia { display: grid; gap: 40px; }
+.apertura h1 { font-size: clamp(38px, 10.8vw, 64px); line-height: 1.02; text-wrap: wrap; margin-top: clamp(28px, 11vh, 128px); }
+.apertura .testo p { margin-top: 24px; max-width: 34ch; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.42; }
+/* La schermata esce dal blu e finisce sul fondo della pagina. */
+.schermo { background: #fff; border-radius: 34px; overflow: hidden; width: 100%; max-width: 460px; margin-bottom: -90px; animation: sale 900ms var(--curva) both; }
+@keyframes sale { from { transform: translateY(36px); } }
+
+.funzioni { padding: 170px var(--lato) 0; display: grid; gap: clamp(88px, 11vw, 160px); }
+.voce { display: grid; gap: 28px; }
+.voce h2 { font-size: clamp(31px, 3.2vw, 46px); line-height: 1.08; }
+.voce p { max-width: 40ch; }
+.voce div > h2 + p { margin-top: 16px; }
+.pezzo { background: #fff; border-radius: 28px; overflow: hidden; width: 100%; max-width: 620px; }
+.fondo { padding: clamp(88px, 11vw, 160px) var(--lato) 56px; display: grid; gap: 64px; }
+.fondo .voce h2 { font-size: clamp(24px, 2.1vw, 30px); }
+.fondo .voce { gap: 14px; }
+.fondo .voce p + p { margin-top: 12px; }
+.fondo a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+
+@media (min-width: 760px) {
+  body { font-size: 20px; }
+  .apertura .griglia { grid-template-columns: minmax(0, 1fr) clamp(330px, 32vw, 420px); gap: clamp(36px, 5vw, 72px); }
+  .apertura h1 { font-size: clamp(46px, 6.1vw, 88px); line-height: 1; }
+  .schermo { margin-top: 24px; margin-bottom: -150px; border-radius: 40px; }
+  .funzioni { padding-top: 260px; }
+  .voce { grid-template-columns: minmax(0, 1fr) min(54%, 620px); gap: clamp(36px, 5vw, 72px); }
+  .fondo .voce { gap: clamp(36px, 5vw, 72px); }
+  .funzioni .voce > :first-child { position: sticky; top: 72px; align-self: start; }
+  .pezzo { border-radius: 36px; }
+}
+
+/* Il trattino si disegna quando la voce entra nello schermo, come una mail che arriva. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .funzioni .segno::before { transform-origin: left center; animation: arriva linear both; animation-timeline: view(); animation-range: entry 100% cover 38%; }
+    @keyframes arriva { from { transform: rotate(-22deg) scaleX(0); } to { transform: rotate(-22deg) scaleX(1); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .schermo { animation: none; }
+}
+
+/* ---------- privacy ---------- */
+.carta { background: #fff; padding: 18px var(--lato) 72px; }
+.carta .marchio { color: var(--blu); }
+.informativa { padding-top: clamp(48px, 7vw, 88px); }
+.informativa + .informativa { margin-top: clamp(72px, 9vw, 120px); border-top: 1px solid #d5dae8; }
+.informativa h1 { font-size: clamp(38px, 4.6vw, 62px); line-height: 1.04; }
+.informativa .data { margin-top: 14px; color: var(--grigio); font-size: 17px; }
+.essenziale { list-style: none; margin-top: 36px; display: grid; gap: 16px; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.34; }
+.essenziale li { display: grid; grid-template-columns: 1.15em 1fr; }
+.essenziale li::before { margin-top: 0.58em; }
+.capitolo { display: grid; gap: 14px; margin-top: 56px; }
+.capitolo h2 { font-size: 25px; line-height: 1.15; }
+.capitolo > div { display: grid; gap: 14px; max-width: 66ch; font-size: 18px; line-height: 1.55; }
+.capitolo dl { display: grid; gap: 16px; }
+.capitolo dt { font-weight: 600; }
+.capitolo code { font: inherit; color: var(--grigio); overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .capitolo { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; margin-top: 72px; }
+}

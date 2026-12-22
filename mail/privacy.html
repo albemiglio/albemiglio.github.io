@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy di +Mail</title>
+<meta name="description" content="Quali dati usa +Mail (Piu Mail), dove restano, con chi si scambiano, come si cancellano e come si revoca l’accesso a Google.">
+<link rel="canonical" href="https://albemiglio.it/mail/privacy">
+<link rel="preload" href="/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mail/stile.css">
+</head>
+<body class="carta">
+<header class="testata"><a class="marchio" href="/mail">+Mail</a><a href="#en" lang="en">English</a></header>
+
+<main>
+<article class="informativa">
+  <h1>Privacy di +Mail</h1>
+  <p class="data">22 dicembre 2026. Vale per la versione 0.2.0, su iPhone e Mac.</p>
+
+  <ul class="essenziale">
+    <li class="segno"><span>+Mail non ha un server: il dispositivo parla direttamente con chi gestisce la casella.</span></li>
+    <li class="segno"><span>Chi sviluppa l’app non riceve la tua posta, i tuoi indirizzi o le tue password.</span></li>
+    <li class="segno"><span>Niente pubblicità e niente tracciamento. L’accesso a Google si revoca quando vuoi.</span></li>
+  </ul>
+
+  <section class="capitolo">
+    <h2>I dati di Google</h2>
+    <div>
+      <p>Se colleghi una casella Gmail, Google ti chiede di autorizzare «Piu Mail», il nome con cui +Mail è registrata. I permessi sono questi:</p>
+      <dl>
+        <div><dt>La posta di Gmail</dt><dd><code>https://mail.google.com/</code><br>Permette di leggere, spedire, spostare e cancellare la posta. È il permesso che Google richiede ai programmi di posta. +Mail lo usa per mostrare e cercare le mail, spedirle, archiviarle, segnarle come lette e spostarle nel cestino o nello spam.</dd></div>
+        <div><dt>Il tuo indirizzo</dt><dd><code>openid</code>, <code>email</code><br>Serve a sapere con quale indirizzo sei entrato.</dd></div>
+      </dl>
+      <p>+Mail non chiede contatti, calendario, Drive o altri dati del tuo account Google.</p>
+      <p>La password si scrive sulla pagina di Google e non arriva all’app. L’app riceve un accesso che dura circa un’ora, tenuto solo in memoria, e un permesso di rinnovo, conservato nel Portachiavi del dispositivo.</p>
+      <p>I dati di Google vanno da Google al tuo dispositivo. Non passano da server nostri, non si vendono, non servono per la pubblicità e non addestrano modelli di intelligenza artificiale. C’è un’eccezione, e la decidi tu: il programma esterno che puoi collegare sul Mac, spiegato più sotto.</p>
+      <p>L’uso e il trasferimento, da parte di +Mail (Piu Mail), delle informazioni ricevute dalle API di Google rispettano le <a href="https://developers.google.com/terms/api-services-user-data-policy">norme sui dati utente dei servizi API di Google</a>, compresi i requisiti sull’uso limitato (Limited Use).</p>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Dove stanno i dati</h2>
+    <div>
+      <dl>
+        <div><dt>Posta</dt><dd>Sul dispositivo resta una copia di testi e allegati, con l’indice per la ricerca: circa 500&nbsp;MB al massimo. Oltre, escono le mail più vecchie, che sul server restano. Su iPhone i file sono cifrati dal sistema. La copia non entra nel backup del dispositivo.</dd></div>
+        <div><dt>Password e accessi</dt><dd>Nel Portachiavi, solo su quel dispositivo. Non passano da iCloud. Se usi una password per app, la pagina del fornitore si apre in Safari: +Mail non vede né la pagina né i cookie.</dd></div>
+        <div><dt>Elenco delle caselle</dt><dd>Indirizzo, nome, server, firma e logo stanno in un file dell’app, senza password. Questo file può entrare nel backup del dispositivo.</dd></div>
+        <div><dt>iCloud</dt><dd>Nel tuo account iCloud finiscono il nome, il colore e l’immagine che scegli per una casella. Inoltre il Mac, all’avvio, cerca da solo le caselle già presenti negli altri programmi di posta e ne salva in iCloud indirizzo, nome e server, senza chiedertelo, per proporle sull’iPhone. Posta, allegati, password e accessi non vanno in iCloud.</dd></div>
+        <div><dt>Notifiche e appunti</dt><dd>Le notifiche le crea il telefono. Contengono mittente, oggetto e inizio del testo, oppure il codice di accesso, e restano nel Centro Notifiche. Un codice copiato si toglie dagli appunti dopo 90 secondi. Se usi gli appunti condivisi di Apple, può arrivare agli altri tuoi dispositivi.</dd></div>
+        <div><dt>Assistente, dettatura e controlli</dt><dd>L’assistente, la dettatura e il controllo di truffe, allegati e firme lavorano sul dispositivo. Contatti, microfono e calendario si usano solo se dai il permesso, e solo per la funzione che li richiede.</dd></div>
+        <div><dt>Preferenze</dt><dd>L’ultima casella aperta, quanto usi ogni casella, i mittenti bloccati o fidati: restano sul dispositivo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Con chi si condividono</h2>
+    <div>
+      <p>I tuoi dati non si vendono. L’app non invia statistiche né segnalazioni di errori. Si collega a questi servizi:</p>
+      <dl>
+        <div><dt>Chi gestisce la tua casella</dt><dd>Per scaricare e spedire la posta, su connessione cifrata. Per Gmail è Google, anche per l’accesso e il suo rinnovo. Un server senza cifratura si usa solo se lo scegli a mano sul Mac. Se archivi, sposti, cestini o segni come letta una mail, cambia anche la casella sul server.</dd></div>
+        <div><dt>I servizi che indicano i server di posta</dt><dd>Quando aggiungi una casella di un dominio che l’app non conosce, l’app chiede i server al DNS, all’archivio pubblico di Thunderbird (autoconfig.thunderbird.net) e al dominio stesso. Invia il dominio, per esempio «studio.it», mai l’indirizzo intero.</dd></div>
+        <div><dt>Il sito del dominio della casella</dt><dd>Circa una volta al mese, per prenderne nome e logo. Il sito vede il tuo indirizzo IP, nulla sulla tua posta.</dd></div>
+        <div><dt>Chi ti scrive</dt><dd>Quando si caricano le immagini di una mail, il server del mittente vede il tuo indirizzo IP e che l’immagine è stata aperta. Si caricano da sole solo se il dominio conferma chi scrive e il mittente non è nuovo: gli hai scritto, è in rubrica o ti scrive da più di 30 giorni. Per gli altri serve un tocco. Le immagini nascoste che segnalano la lettura si tolgono quando l’app le riconosce: non è una garanzia per tutte. «Disiscriviti» contatta il mittente solo quando lo tocchi.</dd></div>
+        <div><dt>Apple</dt><dd>Per l’abbonamento Plus e per iCloud. Se lo hai permesso nelle impostazioni del telefono, o se usi TestFlight, Apple può mandare allo sviluppatore dati sui blocchi dell’app.</dd></div>
+        <div><dt>Un programma esterno, solo sul Mac</dt><dd>Con lo strumento a parte «mailctl» puoi collegare a +Mail un agente esterno, per esempio un assistente di intelligenza artificiale. Quello che l’agente legge, posta di Gmail compresa, arriva a chi lo gestisce. È spento finché non lo configuri tu e su iPhone non esiste.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Come si cancellano</h2>
+    <div>
+      <p>In +Mail apri Caselle e scegli «Togli da +Mail». Dal dispositivo si cancellano la password o il permesso, la copia della posta con allegati e indice, e le mail non ancora partite.</p>
+      <p>Restano la posta sul server, le notifiche già arrivate e i mittenti bloccati o fidati. In iCloud restano il nome, il colore e l’immagine scelti per la casella e l’elenco trovato dal Mac.</p>
+      <p>Prima di cancellare l’app togli le caselle: altrimenti password e permessi possono restare nel Portachiavi.</p>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Come si revoca l’accesso a Google</h2>
+    <div>
+      <p>Togliere la casella da +Mail non revoca il permesso dato a Google. Per revocarlo apri <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> e rimuovi «Piu Mail».</p>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Contatto</h2>
+    <div><p>Alberto Migliorato, <a href="mailto:dev@albemiglio.it">dev@albemiglio.it</a></p></div>
+  </section>
+</article>
+
+<article class="informativa" id="en" lang="en">
+  <h1>+Mail privacy policy</h1>
+  <p class="data">22 December 2026. Applies to version 0.2.0, on iPhone and Mac.</p>
+
+  <ul class="essenziale">
+    <li class="segno"><span>+Mail has no server: your device talks directly to your mail provider.</span></li>
+    <li class="segno"><span>The developer does not receive your mail, your addresses or your passwords.</span></li>
+    <li class="segno"><span>No advertising and no tracking. You can revoke Google access at any time.</span></li>
+  </ul>
+
+  <section class="capitolo">
+    <h2>Google data</h2>
+    <div>
+      <p>If you connect a Gmail mailbox, Google asks you to authorise “Piu Mail”, the name +Mail is registered under. These are the permissions:</p>
+      <dl>
+        <div><dt>Your Gmail messages</dt><dd><code>https://mail.google.com/</code><br>Allows reading, sending, moving and deleting mail. It is the permission Google requires for mail programs. +Mail uses it to show and search messages, send them, archive them, mark them as read and move them to trash or spam.</dd></div>
+        <div><dt>Your address</dt><dd><code>openid</code>, <code>email</code><br>Used to know which address you signed in with.</dd></div>
+      </dl>
+      <p>+Mail does not request contacts, calendar, Drive or any other data from your Google account.</p>
+      <p>You type your password on Google’s page and it never reaches the app. The app receives an access token that lasts about an hour, kept only in memory, and a refresh token, stored in the device Keychain.</p>
+      <p>Google data goes from Google to your device. It does not pass through any server of ours, is not sold, is not used for advertising and is not used to train artificial intelligence models. There is one exception, and it is up to you: the external program you can connect on the Mac, explained below.</p>
+      <p>+Mail’s (Piu Mail) use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Where data is kept</h2>
+    <div>
+      <dl>
+        <div><dt>Mail</dt><dd>A copy of messages and attachments stays on the device, with the search index: about 500&nbsp;MB at most. Beyond that, the oldest messages are removed from the device and stay on the server. On iPhone the files are encrypted by the system. The copy is not included in device backups.</dd></div>
+        <div><dt>Passwords and tokens</dt><dd>In the Keychain, on that device only. They do not go through iCloud. If you use an app password, your provider’s page opens in Safari: +Mail sees neither the page nor its cookies.</dd></div>
+        <div><dt>Mailbox list</dt><dd>Address, name, server, signature and logo are kept in an app file, without passwords. This file may be included in device backups.</dd></div>
+        <div><dt>iCloud</dt><dd>The name, colour and image you choose for a mailbox are saved in your iCloud account. In addition, at launch the Mac app looks for mailboxes already set up in other mail programs and saves their address, name and server in iCloud, without asking, so it can suggest them on iPhone. Mail, attachments, passwords and tokens do not go to iCloud.</dd></div>
+        <div><dt>Notifications and clipboard</dt><dd>Notifications are created by the phone. They contain sender, subject and the beginning of the text, or the sign-in code, and stay in Notification Centre. A copied code is removed from the clipboard after 90 seconds. If you use Apple’s Universal Clipboard, it may reach your other devices.</dd></div>
+        <div><dt>Assistant, dictation and checks</dt><dd>The assistant, dictation and the checks on scams, attachments and signatures run on the device. Contacts, microphone and calendar are used only if you allow it, and only for the feature that needs them.</dd></div>
+        <div><dt>Preferences</dt><dd>The last mailbox opened, how much you use each mailbox, blocked or trusted senders: they stay on the device.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Who data is shared with</h2>
+    <div>
+      <p>Your data is not sold. The app sends no analytics and no error reports. It connects to these services:</p>
+      <dl>
+        <div><dt>Your mail provider</dt><dd>To download and send mail, over an encrypted connection. For Gmail this is Google, which also handles sign-in and its renewal. A server without encryption is used only if you choose it by hand on the Mac. When you archive, move, trash or mark a message as read, the mailbox on the server changes too.</dd></div>
+        <div><dt>Services that locate mail servers</dt><dd>When you add a mailbox on a domain the app does not know, it looks up the servers through DNS, Thunderbird’s public archive (autoconfig.thunderbird.net) and the domain itself. It sends the domain, for example “studio.it”, never the full address.</dd></div>
+        <div><dt>The website of the mailbox domain</dt><dd>About once a month, to get its name and logo. The site sees your IP address and nothing about your mail.</dd></div>
+        <div><dt>People who write to you</dt><dd>When images in a message are loaded, the sender’s server sees your IP address and that the image was opened. They load automatically only if the domain confirms who is writing and the sender is not new: you have written to them, they are in your contacts, or they have been writing to you for more than 30 days. For the others you have to tap. Hidden images that report when you read a message are removed when the app recognises them: this is not a guarantee for all of them. “Unsubscribe” contacts the sender only when you tap it.</dd></div>
+        <div><dt>Apple</dt><dd>For the Plus subscription and for iCloud. If you allowed it in your phone settings, or if you use TestFlight, Apple may send the developer data about app crashes.</dd></div>
+        <div><dt>An external program, on the Mac only</dt><dd>With the separate tool “mailctl” you can connect an external agent to +Mail, for example an artificial intelligence assistant. What the agent reads, Gmail messages included, reaches whoever runs it. It is off until you set it up, and it does not exist on iPhone.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>How to delete data</h2>
+    <div>
+      <p>In +Mail open Caselle (Mailboxes) and choose “Togli da +Mail” (Remove from +Mail). This deletes from the device the password or token, the copy of the mail with attachments and index, and any messages not yet sent.</p>
+      <p>The mail on the server, notifications already delivered and blocked or trusted senders remain. The name, colour and image chosen for the mailbox and the list found by the Mac remain in iCloud.</p>
+      <p>Remove your mailboxes before deleting the app: otherwise passwords and tokens may remain in the Keychain.</p>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>How to revoke Google access</h2>
+    <div>
+      <p>Removing the mailbox from +Mail does not revoke the permission given to Google. To revoke it, open <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> and remove “Piu Mail”.</p>
+    </div>
+  </section>
+
+  <section class="capitolo">
+    <h2>Contact</h2>
+    <div><p>Alberto Migliorato, <a href="mailto:dev@albemiglio.it">dev@albemiglio.it</a></p></div>
+  </section>
+</article>
+</main>
+
+</body>
+</html>
