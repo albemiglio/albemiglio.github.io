@@ -26,19 +26,21 @@ a:hover { text-decoration-thickness: 2px; }
 /* Il trattino con cui l’app segna le mail da leggere. */
 .segno::before { content: ""; display: inline-block; width: 0.62em; height: 0.19em; margin-right: 0.3em; border-radius: 1em; background: var(--rosso); vertical-align: 0.27em; transform: rotate(-22deg); }
 
-.testata { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.marchio img { width: 36px; }
+.testata { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .testata a { text-decoration: none; padding-block: 10px; }
 .testata a:hover { text-decoration: underline; }
-.marchio { font-weight: 600; font-size: 28px; letter-spacing: -0.02em; }
+.marchio { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; }
 
 /* ---------- pagina dell’app ---------- */
 .apertura { background: var(--blu); color: #fff; padding: 18px var(--lato) 0; }
 .apertura :focus-visible { outline-color: #fff; }
 .apertura .griglia { display: grid; gap: 40px; }
-.apertura h1 { font-size: clamp(38px, 10.8vw, 64px); line-height: 1.02; text-wrap: wrap; margin-top: clamp(28px, 11vh, 128px); }
-.apertura .testo p { margin-top: 24px; max-width: 34ch; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.42; }
+.apertura h1 { font-size: clamp(38px, 10.8vw, 64px); line-height: 1.02; text-wrap: wrap; margin-top: 26px; }
+.apertura .icona { width: clamp(88px, 8.4vw, 120px); margin-top: clamp(20px, 6vh, 72px); }
+.apertura .testo p { margin-top: 24px; max-width: 38ch; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.42; }
 /* La schermata esce dal blu e finisce sul fondo della pagina. */
-.schermo { background: #fff; border-radius: 34px; overflow: hidden; width: 100%; max-width: 460px; margin-bottom: -90px; animation: sale 900ms var(--curva) both; }
+.schermo { align-self: start; background: #fff; border-radius: 34px; overflow: hidden; width: 100%; max-width: 460px; margin-bottom: -90px; animation: sale 900ms var(--curva) both; }
 @keyframes sale { from { transform: translateY(36px); } }
 
 .funzioni { padding: 170px var(--lato) 0; display: grid; gap: clamp(88px, 11vw, 160px); }
@@ -57,6 +59,7 @@ a:hover { text-decoration-thickness: 2px; }
   body { font-size: 20px; }
   .apertura .griglia { grid-template-columns: minmax(0, 1fr) clamp(330px, 32vw, 420px); gap: clamp(36px, 5vw, 72px); }
   .apertura h1 { font-size: clamp(46px, 6.1vw, 88px); line-height: 1; }
+  .apertura .testo { padding-bottom: 56px; }
   .schermo { margin-top: 24px; margin-bottom: -150px; border-radius: 40px; }
   .funzioni { padding-top: 260px; }
   .voce { grid-template-columns: minmax(0, 1fr) min(54%, 620px); gap: clamp(36px, 5vw, 72px); }
