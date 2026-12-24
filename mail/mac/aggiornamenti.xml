@@ -4,15 +4,22 @@
         <title>+Mail</title>
         <sparkle:bundleIdentifier>it.albemiglio.mail</sparkle:bundleIdentifier>
         <item>
-            <title>0.2.23</title>
-            <pubDate>Thu, 24 Dec 2026 01:42:09 +0100</pubDate>
-            <sparkle:version>8</sparkle:version>
-            <sparkle:shortVersionString>0.2.23</sparkle:shortVersionString>
+            <title>0.2.30</title>
+            <pubDate>Thu, 24 Dec 2026 11:50:22 +0100</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>0.2.30</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/albemiglio/piu-mail-mac/releases/download/v0.2.23-8/+Mail-0.2.23-mac.dmg" length="10135762" type="application/octet-stream" sparkle:edSignature="7w0HOxiPjd5vncmVrF4lOCvC722ZPx7B2zukx7sTUV4U+r4Lj7tSR7n9875K7Gl4q28zU0m79MqllhLI23zOAg=="/>
+            <description sparkle:format="plain-text"><![CDATA[Le caselle che hai sull'iPhone arrivano da sole anche qui, password comprese, con il Portachiavi iCloud di Apple. E quelle del Mac passano all'iPhone.
+Se una password manca, la casella compare in fondo alle altre: basta premere «Collega».
+Se apri una mail che è nello spam, link, immagini e allegati restano fermi finché non decidi tu: «Elimina» o «Non è spam».
+La cartella «Indesiderata» ora si chiama «Spam». Sul server non cambia niente.
+Nelle conversazioni, accanto a «Tu» ci sono le tue iniziali: prima potevano essere quelle di chi riceve.
+Caselle, mail e bozze che hai già restano dove sono.
+]]></description>
+            <enclosure url="https://github.com/albemiglio/piu-mail-mac/releases/download/v0.2.30-9/+Mail-0.2.30-mac.dmg" length="10397395" type="application/octet-stream" sparkle:edSignature="g1zi41d1H3BcoCtyRhtnzWg0yHRD+pPPTl6eWgOJ3pjcTAQ++2K7F2DOwmE4DmEnFNXs8eK3NKlbbDXSxHBiBA=="/>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 0n3c9B5M64oaCzewJIqrSBaVBNfpqT8IJ/w39sjf09GTHGRtWAUYL9vpvtS/ZlRk3p7olym0epPyaa6ekm2kBA==
-length: 886
+edSignature: lcgy0EpBdb+9Mnwv/vtWRfWhAWAoJwQSQ40wxVx3rTd78OM3BLjHxFH1De53d0O3kIyInOz31vq+uvd5oDUSDA==
+length: 1581
 -->
