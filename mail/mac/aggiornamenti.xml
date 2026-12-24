@@ -4,22 +4,22 @@
         <title>+Mail</title>
         <sparkle:bundleIdentifier>it.albemiglio.mail</sparkle:bundleIdentifier>
         <item>
-            <title>0.2.30</title>
-            <pubDate>Thu, 24 Dec 2026 11:50:22 +0100</pubDate>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>0.2.30</sparkle:shortVersionString>
+            <title>0.2.32</title>
+            <pubDate>Thu, 24 Dec 2026 14:50:24 +0100</pubDate>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>0.2.32</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="plain-text"><![CDATA[Le caselle che hai sull'iPhone arrivano da sole anche qui, password comprese, con il Portachiavi iCloud di Apple. E quelle del Mac passano all'iPhone.
-Se una password manca, la casella compare in fondo alle altre: basta premere «Collega».
-Se apri una mail che è nello spam, link, immagini e allegati restano fermi finché non decidi tu: «Elimina» o «Non è spam».
-La cartella «Indesiderata» ora si chiama «Spam». Sul server non cambia niente.
-Nelle conversazioni, accanto a «Tu» ci sono le tue iniziali: prima potevano essere quelle di chi riceve.
+            <description sparkle:format="plain-text"><![CDATA[Sui Mac con chip Apple +Mail parte sempre nella versione per Apple, mai in quella per Intel.
+Puoi far preparare una casella a un assistente come Claude: gli dici l'indirizzo e fra le caselle, a sinistra, compare «Casella pronta».
+Tocchi la casella e metti la password, o entri con Google. La password la chiede solo +Mail: all'assistente non arriva mai.
+Funziona anche con più caselle in una volta. Quelle che non vuoi le togli col tasto destro, «Togli da qui».
++Mail ora è anche in inglese: segue la lingua del Mac.
 Caselle, mail e bozze che hai già restano dove sono.
 ]]></description>
-            <enclosure url="https://github.com/albemiglio/piu-mail-mac/releases/download/v0.2.30-9/+Mail-0.2.30-mac.dmg" length="10397395" type="application/octet-stream" sparkle:edSignature="g1zi41d1H3BcoCtyRhtnzWg0yHRD+pPPTl6eWgOJ3pjcTAQ++2K7F2DOwmE4DmEnFNXs8eK3NKlbbDXSxHBiBA=="/>
+            <enclosure url="https://github.com/albemiglio/piu-mail-mac/releases/download/v0.2.32-10/+Mail-0.2.32-mac.dmg" length="10552530" type="application/octet-stream" sparkle:edSignature="1+n2cy61TwHn266pxjk1LFYuETXdVsDHlDjCw2HjTG+R61gbfNA13gvYB4ufBIxlQeEiLOiOGaLRc11nAP7bAQ=="/>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: lcgy0EpBdb+9Mnwv/vtWRfWhAWAoJwQSQ40wxVx3rTd78OM3BLjHxFH1De53d0O3kIyInOz31vq+uvd5oDUSDA==
-length: 1581
+edSignature: JQuPHmdmfIXuhjDYxbIVHMHDk7vc4e4dkuemma/XxKuUdIFUKpKAty2XZ4wby50b8ECgEZZq/bdDMPzCe6xTAg==
+length: 1545
 -->
